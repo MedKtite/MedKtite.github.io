@@ -51,7 +51,7 @@
         <p class="contact-location">{{ i18n.t(profile.location) }}</p>
       </div>
 
-      <form class="contact-form" (submit)="sendMessage($event)">
+      <form class="contact-form" [action]="contactEndpoint" method="post" (submit)="sendMessage($event)">
         <div class="field-row">
           <label class="field">
             <span class="field-label">{{ i18n.t(ui.contactName) }}</span>

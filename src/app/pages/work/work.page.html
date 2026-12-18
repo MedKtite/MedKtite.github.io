@@ -1,7 +1,19 @@
 <h1 class="visually-hidden">{{ i18n.t(ui.workTitle) }}</h1>
+<div class="view-switch" role="group" [attr.aria-label]="i18n.t(ui.workFilter)">
+  @for (option of views; track option.id) {
+    <button type="button" [class.active]="view() === option.id" [attr.aria-pressed]="view() === option.id" (click)="view.set(option.id)">
+      {{ i18n.t(option.label) }}
+    </button>
+  }
+</div>
 <ul class="projects">
-  @for (project of projects; track project.name) {
+  @for (project of projects(); track project.name) {
     <li class="project">
+      @if (project.image; as image) {
+        <div class="project-shot" [attr.data-fit]="image.fit ?? (project.kind === 'web' ? 'cover' : 'contain')" [style.--shot]="'url(\'' + image.src + '\')'">
+          <img [src]="image.src" [alt]="i18n.t(image.alt)" loading="lazy" decoding="async" />
+        </div>
+      }
       <div class="project-heading">
         <h2 class="project-name">{{ project.name }}</h2>
         <span class="status" [attr.data-status]="project.status">{{ i18n.t(status[project.status]) }}</span>

@@ -28,6 +28,10 @@ export interface Project {
   description: Localized;
   stack: string[];
   platform: string;
+  // Which tab of the work page lists it: websites and web apps, or phone and tablet apps.
+  kind: 'web' | 'mobile';
+  // Optional screenshot shown at the top of the card.
+  image?: { src: string; alt: Localized; fit?: 'cover' | 'contain' };
   // Without links the card offers "Ask about it", which opens an email.
   links: ProjectLink[];
 }
@@ -146,13 +150,16 @@ const IMG = {
   maconformite: 'assets/images/Maconformite.png',
   telecomaroc: 'assets/images/telecomaroc.png',
   marginalia: 'assets/images/marginalia.png',
-  dwaya: 'assets/images/dwaya.png',
+  kooralife: 'assets/images/kooralife.png',
+  readsake: 'assets/images/readsake.webp',
 };
 
 const ANALYTIX_APP_STORE = 'https://apps.apple.com/ma/app/analytix/id6753986118';
 const ANALYTIX_GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.inforisk.analytix';
 const MACONFORMITE_URL = 'https://beta.maconformite.ma/';
 const ANCORA_URL = 'https://ancora.ma/';
+const KOORALIFE_URL = 'https://kooralife.com/';
+const READSAKE_URL = 'https://readsake.io/';
 
 export const PROFILE = {
   name: 'Mohammed Ktite',
@@ -216,6 +223,8 @@ export const PROJECTS: Project[] = [
     },
     stack: ['Angular 18', 'Spring Boot'],
     platform: 'Web / SaaS',
+    kind: 'web',
+    image: { src: IMG.maconformite, alt: { en: 'MaConformite landing page with its compliance dashboard preview.', fr: 'Page d’accueil MaConformite avec l’aperçu de son tableau de bord de conformité.' } },
     links: [{ label: VISIT, href: MACONFORMITE_URL }],
   },
   {
@@ -228,19 +237,23 @@ export const PROJECTS: Project[] = [
     },
     stack: ['Automated EIN', 'Stripe Pay', 'US Entity'],
     platform: 'Web / SaaS',
+    kind: 'web',
+    image: { src: 'assets/case-studies/ancora/landing.png', alt: { en: 'Ancora landing page: “Form your US LLC. Easily, with full confidence.”', fr: 'Page d’accueil Ancora : « Form your US LLC. Easily, with full confidence. »' } },
     links: [{ label: VISIT, href: ANCORA_URL }],
   },
   {
-    name: 'Marginalia',
+    name: 'Readsake',
     status: 'development',
-    tagline: { en: 'Distraction-Free Reading & Annotation', fr: 'Lecture et annotation sans distraction' },
+    tagline: { en: 'Read and listen. Keep what stays.', fr: 'Lire et écouter. Garder l’essentiel.' },
     description: {
-      en: 'Native digital reading companion engineered for iOS and Android. Renders at 60fps in Flutter with instant pagination and offline caching. Includes offline library sync, custom typography, and cross-device annotation capture.',
-      fr: 'Compagnon de lecture natif pour iOS et Android. Rendu à 60 ips en Flutter, pagination instantanée et cache hors ligne. Synchronisation de la bibliothèque hors ligne, typographie personnalisée et annotations sur tous les appareils.',
+      en: 'Reading app for iPhone, iPad and Android that keeps EPUBs, PDFs, audiobooks and print books on one shelf. Highlights, margin notes, tags and saved audiobook moments, plus reading insights and export to Markdown, PDF and CSV.',
+      fr: 'Application de lecture pour iPhone, iPad et Android qui réunit EPUB, PDF, livres audio et livres papier sur une même étagère. Surlignages, notes en marge, étiquettes et moments audio sauvegardés, avec statistiques de lecture et export en Markdown, PDF et CSV.',
     },
     stack: ['Flutter v3.27', 'iOS & Android', 'Offline Sync'],
-    platform: 'iOS, Android',
-    links: [],
+    platform: 'iOS, iPadOS, Android',
+    kind: 'mobile',
+    image: { src: IMG.readsake, fit: 'cover', alt: { en: 'Readsake home page: “Read and listen. Keep what stays.” above three phone screens showing a reader, the library and an audiobook.', fr: 'Page d’accueil Readsake : « Read and listen. Keep what stays. » au-dessus de trois écrans de téléphone : lecteur, bibliothèque et livre audio.' } },
+    links: [{ label: VISIT, href: READSAKE_URL }],
   },
   {
     name: 'Analytix Mobile',
@@ -252,6 +265,8 @@ export const PROJECTS: Project[] = [
     },
     stack: ['Real-Time BI', 'PostgreSQL', 'Push Alerts'],
     platform: 'iOS, Android',
+    kind: 'mobile',
+    image: { src: IMG.analytix, alt: { en: 'Analytix Mobile app screens.', fr: 'Écrans de l’application Analytix Mobile.' } },
     links: [
       { label: { en: 'App Store', fr: 'App Store' }, href: ANALYTIX_APP_STORE },
       { label: { en: 'Google Play', fr: 'Google Play' }, href: ANALYTIX_GOOGLE_PLAY },
@@ -270,6 +285,8 @@ export const PROJECTS: Project[] = [
     },
     stack: ['E-commerce', 'Corporate Site', 'SEO'],
     platform: 'Web',
+    kind: 'web',
+    image: { src: IMG.telecomaroc, alt: { en: 'Teleco Maroc website home page.', fr: 'Page d’accueil du site Teleco Maroc.' } },
     links: [],
   },
   {
@@ -282,32 +299,9 @@ export const PROJECTS: Project[] = [
     },
     stack: ['Live Scores', 'League Tables', 'Video'],
     platform: 'Web',
-    // TODO: add the website URL.
-    links: [],
-  },
-  {
-    name: 'CarLing',
-    status: 'development',
-    tagline: { en: 'Used-Car Intelligence for Morocco', fr: 'L’intelligence du véhicule d’occasion au Maroc' },
-    description: {
-      en: 'Point the camera at a used car to identify the model, read the plate or VIN, and see its fair market price, known mechanical weak points and yearly running costs, then export a negotiation report.',
-      fr: 'Pointez l’appareil photo vers une voiture d’occasion pour identifier le modèle, lire la plaque ou le VIN, connaître son juste prix, ses points faibles mécaniques et son coût annuel, puis exporter un rapport de négociation.',
-    },
-    stack: ['Computer Vision', 'Plate & VIN OCR', 'Price Valuation'],
-    platform: 'Mobile',
-    links: [],
-  },
-  {
-    name: 'Dwaya',
-    status: 'development',
-    tagline: { en: 'Healthcare Access in Morocco', fr: 'L’accès aux soins au Maroc' },
-    description: {
-      en: 'Send a medicine name or prescription to nearby pharmacies to check availability, find pharmacies on duty, book doctor appointments, order health products and read doctors’ answers to health questions.',
-      fr: 'Envoyez un nom de médicament ou une ordonnance aux pharmacies proches pour vérifier sa disponibilité, trouvez les pharmacies de garde, prenez rendez-vous chez un médecin, commandez des produits de santé et lisez les réponses des médecins.',
-    },
-    stack: ['Medicine Requests', 'On-Duty Pharmacies', 'Appointments'],
-    platform: 'Mobile',
-    links: [],
+    kind: 'web',
+    image: { src: IMG.kooralife, alt: { en: 'Kooralife home page with today’s matches, headlines and league list.', fr: 'Page d’accueil Kooralife avec les matchs du jour, les titres et la liste des championnats.' } },
+    links: [{ label: VISIT, href: KOORALIFE_URL }],
   },
 ];
 
@@ -499,7 +493,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       fr: 'De l’étude du service à la plateforme client : création, documents, assistance et relais opérationnels.',
     },
     cover: 'assets/case-studies/ancora/landing.png',
-    coverTopInset: 3.5,
     path: '/case-studies/ancora',
   },
   {
@@ -1005,7 +998,7 @@ export const FOLDERS: FolderLink[] = [
     path: '/about',
     label: { en: 'About Me', fr: 'À propos' },
     shape: 'portrait',
-    thumbs: [{ image: IMG.marginalia }, { image: IMG.dwaya }, { image: IMG.analytix }],
+    thumbs: [{ image: IMG.marginalia }, { image: IMG.kooralife }, { image: IMG.analytix }],
   },
 ];
 
@@ -1049,6 +1042,10 @@ export const UI = {
   contactDefaultSubject: { en: 'Hello from your portfolio', fr: 'Bonjour depuis votre portfolio' },
   aboutTitle: { en: 'About me', fr: 'À propos de moi' },
   workTitle: { en: 'Selected work', fr: 'Projets choisis' },
+  workFilter: { en: 'Filter by platform', fr: 'Filtrer par plateforme' },
+  workAll: { en: 'All', fr: 'Tout' },
+  workWeb: { en: 'Web', fr: 'Web' },
+  workMobile: { en: 'Mobile', fr: 'Mobile' },
   recentWork: { en: 'Recent work', fr: 'Projets récents' },
   seeAllWork: { en: 'See all work', fr: 'Voir tous les projets' },
   askAbout: { en: 'Ask about it', fr: 'En savoir plus' },

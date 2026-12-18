@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { ABOUT_INTRO, CERTIFICATIONS, EDUCATION, PROFILE, TECHNOLOGIES, UI } from '../../core/data/portfolio';
@@ -18,7 +17,7 @@ export class AboutPage {
   readonly profile = PROFILE;
   readonly ui = UI;
 
-  private readonly document = inject(DOCUMENT);
+  readonly contactEndpoint = 'https://formspree.io/f/xppwnbor';
   readonly contactStatus = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async sendMessage(event: SubmitEvent): Promise<void> {
@@ -30,15 +29,12 @@ export class AboutPage {
 
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? '').trim();
-    const endpoint =
-      this.document.querySelector<HTMLMetaElement>('meta[name="contact-endpoint"]')?.content.trim() ||
-      '/api/contact';
 
     this.contactStatus.set('sending');
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(this.contactEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: field('name'),
           email: field('email'),
@@ -46,8 +42,7 @@ export class AboutPage {
           message: field('message'),
         }),
       });
-      const result = response.ok ? await response.json() : null;
-      if (result?.ok !== true) {
+      if (!response.ok) {
         this.contactStatus.set('error');
         return;
       }

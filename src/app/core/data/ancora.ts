@@ -7,16 +7,17 @@ const paragraph = (en: string, fr: string): ArticleBlock => ({ paragraph: text(e
 const FIGURE_WIDTHS: Record<string, number> = {
   landing: 860,
   operations: 860,
-  documents: 640,
-  support: 560,
-  'support-request': 560,
+  documents: 560,
+  support: 860,
+  'support-request': 520,
 };
 
 const figure = (name: string, width: number, height: number, alt: Localized, caption?: Localized, crop?: ArticleFigure['crop']): ArticleFigure => ({
   src: `assets/case-studies/ancora/${name}.png`, width, height, maxWidth: FIGURE_WIDTHS[name] ?? 860, plain: true, alt, caption, crop,
 });
 
-// Figma 160:28. Keep screenshot crops and the reading order from the source.
+// Figma “Utex Lab — Color Palette”, page “03 Website” (28:2): landing 28:3, dashboard 97:1826, contact 122:1877.
+// Images are pre-cropped from those frames, so no runtime crop is needed.
 export const ANCORA_ARTICLE: CaseArticle = {
   slug: 'ancora',
   layout: 'service',
@@ -24,10 +25,9 @@ export const ANCORA_ARTICLE: CaseArticle = {
   title: text('Ancora — Making US LLC formation understandable from Morocco', 'Ancora — Rendre la création de LLC américaines compréhensible depuis le Maroc'),
   intro: text('From choosing a state to following a filing: bringing the questions, documents and next steps into one service.', 'Du choix d’un État au suivi du dossier : réunir les questions, les documents et les prochaines étapes dans un seul service.'),
   role: text('Angular · Spring Boot · PostgreSQL / Live client platform', 'Angular · Spring Boot · PostgreSQL / Plateforme client en ligne'),
-  hero: figure('landing', 3600, 2338,
+  hero: figure('landing', 1440, 904,
     text('Ancora landing page with its formation offer and illustrative product preview.', 'Page d’accueil Ancora avec son offre de création et un aperçu illustratif du produit.'),
-    text('01 / Actual Ancora landing page. The product preview is illustrative content from the website, not a live customer dashboard.', '01 / Véritable page d’accueil Ancora. L’aperçu produit est une illustration du site, et non un tableau de bord client réel.'),
-    { frameWidth: 866, frameHeight: 544, background: 'transparent', left: -0.05, top: -3.49, width: 100.1, height: 103.49 }),
+    text('01 / Actual Ancora landing page. The product preview is illustrative content from the website, not a live customer dashboard.', '01 / Véritable page d’accueil Ancora. L’aperçu produit est une illustration du site, et non un tableau de bord client réel.')),
   sections: [
     {
       title: text('Before writing code, I studied the service', 'Avant de coder, j’ai étudié le service'),
@@ -48,7 +48,7 @@ export const ANCORA_ARTICLE: CaseArticle = {
         paragraph('A founder who has paid may expect every document immediately. An empty library needs to explain whether something is missing or the filing has not reached that stage yet.', 'Un fondateur qui a payé peut s’attendre à recevoir tous les documents immédiatement. Une bibliothèque vide doit expliquer s’il manque quelque chose ou si le dossier n’a pas encore atteint cette étape.'),
         heading('Solution', 'Solution'),
         paragraph('Give official documents a dedicated place and explain when they will appear. The signed-in library names the Articles of Organization, Operating Agreement and EIN letter, and states that they become available once ready.', 'Réserver un espace aux documents officiels et expliquer quand ils apparaîtront. La bibliothèque connectée nomme les Articles of Organization, l’Operating Agreement et la lettre EIN, et précise qu’ils seront disponibles une fois prêts.'),
-        { figure: figure('documents', 1754, 1429, text('Signed-in document library explaining when formation documents become available.', 'Bibliothèque connectée expliquant quand les documents de création seront disponibles.')) },
+        { figure: figure('documents', 580, 525, text('Signed-in document library listing the Articles of Organization, Certificate of Formation, Operating Agreement, EIN letter and Banking Resolution with their dates and a “5 of 5 available” status.', 'Bibliothèque connectée listant les Articles of Organization, le Certificate of Formation, l’Operating Agreement, la lettre EIN et la Banking Resolution, avec leurs dates et le statut « 5 sur 5 disponibles ».'), text('02 / Document library once the filing is complete: every official document, its date and a download button in one list.', '02 / Bibliothèque de documents une fois le dossier terminé : chaque document officiel, sa date et un bouton de téléchargement dans une même liste.')) },
         heading('Decision and trade-off', 'Décision et compromis'),
         paragraph('A clear empty state sets expectations before the first document is published. It still needs to stay consistent with actual fulfillment and document-publication rules.', 'Un état vide clair fixe les attentes avant la publication du premier document. Il doit rester cohérent avec les règles réelles de traitement et de publication des documents.'),
       ],
@@ -60,7 +60,7 @@ export const ANCORA_ARTICLE: CaseArticle = {
         paragraph('State filing, an EIN request and banking review have different owners and timelines. A single “in progress” label cannot tell the founder whether to act or wait.', 'Le dépôt auprès de l’État, la demande d’EIN et l’examen bancaire ont des responsables et des délais différents. Un simple statut « en cours » ne dit pas au fondateur s’il doit agir ou attendre.'),
         heading('Solution', 'Solution'),
         paragraph('Show dated activity, available documents and the next action. Internally, track individual fulfillment tasks and give paused cases a reason. Keep bank application review separate from the LLC’s formation status.', 'Afficher l’activité datée, les documents disponibles et la prochaine action. En interne, suivre chaque tâche de traitement et indiquer la raison des pauses. Séparer l’examen bancaire du statut de création de la LLC.'),
-        { figure: figure('operations', 3600, 2338, text('Operations workspace with case activity, documents and fulfillment tasks.', 'Espace opérations avec activité du dossier, documents et tâches de traitement.'), undefined, { frameWidth: 866, frameHeight: 544, background: 'transparent', left: 0, top: -3.45, width: 100, height: 103.45 }) },
+        { figure: figure('operations', 1440, 905, text('Client dashboard with a filing status headline, an eight-step progress tracker and upcoming deadlines.', 'Tableau de bord client avec le statut du dépôt, un suivi en huit étapes et les prochaines échéances.'), text('03 / Dashboard while the filing is in progress: a plain-language status, eight dated steps from submission to completed, and the next deadlines.', '03 / Tableau de bord pendant le dépôt : un statut en langage clair, huit étapes datées de la soumission à la finalisation, et les prochaines échéances.')) },
         heading('Decision and trade-off', 'Décision et compromis'),
         paragraph('More detailed states require consistent rules in the back office. The benefit depends on operators recording progress and missing information promptly.', 'Des statuts plus détaillés exigent des règles cohérentes dans le back-office. Leur utilité dépend de la saisie rapide des avancées et des informations manquantes par les opérateurs.'),
       ],
@@ -72,9 +72,9 @@ export const ANCORA_ARTICLE: CaseArticle = {
         paragraph('A founder can get stuck on a state choice, a document request or a banking question. If each answer lives in a separate email, it is harder to connect the question to the case.', 'Un fondateur peut bloquer sur le choix d’un État, une demande de document ou une question bancaire. Si chaque réponse reste dans un e-mail séparé, il devient plus difficile de relier la question au dossier.'),
         heading('Solution', 'Solution'),
         paragraph('Provide self-service explanations and a visible contact route. The client workspace organizes support requests by topic; the operations team has an assignee, conversation history and a request status. Email notifications bring the founder back when action is needed.', 'Proposer des explications en libre-service et un contact visible. L’espace client classe les demandes par sujet ; l’équipe dispose d’un responsable, de l’historique des échanges et d’un statut. Les notifications par e-mail ramènent le fondateur lorsqu’une action est nécessaire.'),
-        { figure: figure('support', 879, 1071, text('Authenticated support workspace with guides, frequently asked questions and request history.', 'Espace d’assistance connecté avec guides, questions fréquentes et historique des demandes.'), text('04 / Authenticated support workspace: guide search, common questions, email support and the client’s request history in one place.', '04 / Espace d’assistance connecté : recherche de guides, questions fréquentes, assistance par e-mail et historique des demandes du client au même endroit.')) },
+        { figure: figure('support', 1340, 710, text('Contact page with the support email, typical response time, supported languages and a message form.', 'Page de contact avec l’e-mail d’assistance, le délai de réponse habituel, les langues prises en charge et un formulaire de message.'), text('04 / Contact page: a visible route to the team, with the email address, response time and languages (English, Français, Darija) next to the form.', '04 / Page de contact : un accès visible à l’équipe, avec l’adresse e-mail, le délai de réponse et les langues (English, Français, Darija) à côté du formulaire.')) },
         heading('Decision and trade-off', 'Décision et compromis'),
-        { figure: figure('support-request', 879, 1071, text('Unsubmitted support request form with subject, topic, message and attachments.', 'Formulaire de demande d’assistance non envoyé avec objet, sujet, message et pièces jointes.'), text('05 / New request form: subject, topic, message and attachments give the team context. This is an unsubmitted form; no support message was sent.', '05 / Nouvelle demande : objet, sujet, message et pièces jointes donnent le contexte à l’équipe. Ce formulaire n’a pas été soumis ; aucun message n’a été envoyé.'), { frameWidth: 866, frameHeight: 806, background: 'transparent', left: 0, top: -13.16, width: 100, height: 130.91 }) },
+        { figure: figure('support-request', 600, 625, text('Empty contact form with name, email, topic and message fields.', 'Formulaire de contact vide avec les champs nom, e-mail, sujet et message.'), text('05 / Message form: name, email, a topic and a short message give the team context. This is an empty form; no message was sent.', '05 / Formulaire de message : nom, e-mail, sujet et court message donnent le contexte à l’équipe. Ce formulaire est vide ; aucun message n’a été envoyé.')) },
         paragraph('Human support remains necessary for exceptions. Structured requests help preserve context, but they still need clear ownership and timely replies.', 'L’assistance humaine reste nécessaire pour les exceptions. Les demandes structurées préservent le contexte, mais exigent un responsable clairement identifié et des réponses dans les délais.'),
       ],
     },
@@ -117,6 +117,7 @@ export const ANCORA_ARTICLE: CaseArticle = {
         heading('What I learned', 'Ce que j’ai appris'),
         paragraph('Building across the client and operations interfaces makes the dependencies visible. A useful progress tracker needs the same definitions as the fulfillment workflow. A clear dashboard starts with clear ownership in the underlying service.', 'Développer les interfaces client et opérations rend les dépendances visibles. Un suivi de progression utile doit employer les mêmes définitions que le traitement des dossiers. Un tableau de bord clair commence par des responsabilités claires dans le service sous-jacent.'),
       ],
+      link: { label: text('Visit the live Ancora website', 'Voir le site Ancora en ligne'), href: 'https://ancora.ma/' },
     },
   ],
 };

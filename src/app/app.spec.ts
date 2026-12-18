@@ -47,8 +47,25 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('.project').length).toBe(9);
-    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(5);
+    expect(compiled.querySelectorAll('.project').length).toBe(6);
+    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(4);
+  });
+
+  it('should filter the work page by platform', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/work');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const buttons = compiled.querySelectorAll<HTMLButtonElement>('.view-switch button');
+    expect(buttons.length).toBe(3);
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project').length).toBe(4);
+    expect(compiled.querySelectorAll('.project-shot').length).toBe(4);
+    buttons[2].click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project').length).toBe(2);
   });
 
     it('should open the MaConformite case study with a back link to case studies', async () => {
@@ -118,9 +135,9 @@ describe('App', () => {
       form.requestSubmit();
       await fixture.whenStable();
       fixture.detectChanges();
-      expect(fetchMock).toHaveBeenLastCalledWith('/api/contact', {
+      expect(fetchMock).toHaveBeenLastCalledWith('https://formspree.io/f/xppwnbor', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: 'Example Visitor',
           email: 'visitor@example.com',
