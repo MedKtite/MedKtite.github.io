@@ -1,4 +1,4 @@
-import { Component, DestroyRef, Input, afterNextRender, inject, signal } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { SoundService } from '../../core/services/sound.service';
@@ -20,24 +20,11 @@ export class SiteHeaderComponent {
   readonly profile = PROFILE;
   readonly ui = UI;
   readonly languages: Lang[] = ['en', 'fr'];
-
-  // Rendered only in the browser so prerendered HTML and hydration agree.
-  readonly clock = signal('');
-
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const format = new Intl.DateTimeFormat('en-GB', {
-        timeZone: PROFILE.timeZone,
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      });
-      const update = () => this.clock.set(format.format(new Date()));
-      update();
-      const timer = setInterval(update, 1000);
-      destroyRef.onDestroy(() => clearInterval(timer));
-    });
-  }
+  readonly navLinks = [
+    { path: '/', label: UI.navHome, exact: true },
+    { path: '/work', label: UI.navWork, exact: false },
+    { path: '/experience', label: UI.navExperience, exact: false },
+    { path: '/case-studies', label: UI.navCaseStudies, exact: false },
+    { path: '/about', label: UI.navAbout, exact: false },
+  ];
 }

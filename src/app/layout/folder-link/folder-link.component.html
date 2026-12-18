@@ -1,21 +1,49 @@
-<a class="folder-button" [routerLink]="folder.path" [attr.data-shape]="folder.shape">
-  <span class="folder-visual" aria-hidden="true">
-    <img class="folder-back" src="assets/figma/folder-back.svg" width="120" height="104" alt="" />
-    <span class="folder-items">
-      @for (thumb of folder.thumbs; track $index) {
-        @if (thumb.image) {
-          <img class="folder-thumb" [src]="thumb.image" [style]="thumbStyle($index, folder.thumbs.length)" alt="" />
-        } @else {
-          <span
-            class="folder-thumb folder-thumb--badge"
-            [attr.data-tone]="thumb.badgeTone"
-            [style]="thumbStyle($index, folder.thumbs.length)"
-            >{{ thumb.badge }}</span
-          >
-        }
+<a class="folder-button" [routerLink]="folder.path" [attr.data-preview]="folder.preview">
+  <span class="preview" aria-hidden="true">
+    @switch (folder.preview) {
+      @case ('work') {
+        <span class="browser">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="line l1"></span>
+          <span class="line l2"></span>
+          <span class="block"></span>
+        </span>
+        <span class="phone">
+          <span class="line p1"></span>
+          <span class="line p2"></span>
+          <span class="line p3"></span>
+          <span class="block"></span>
+        </span>
       }
+      @case ('experience') {
+        <span class="rail"></span>
+        <span class="node n1"></span>
+        <span class="node n2"></span>
+        <span class="node n3"></span>
+        <span class="role r1"><i class="a"></i><i class="b"></i></span>
+        <span class="role r2"><i class="a"></i><i class="b"></i></span>
+        <span class="role r3"><i class="a"></i><i class="b"></i></span>
+      }
+      @case ('case-studies') {
+        <span class="doc d3"></span>
+        <span class="doc d2"></span>
+        <span class="doc d1">
+          <i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="c"></i>
+        </span>
+      }
+      @case ('about') {
+        <span class="avatar">MK</span>
+        <span class="chip c1">Flutter</span>
+        <span class="chip c2">Angular</span>
+        <span class="chip c3">Spring Boot</span>
+      }
+    }
+    <span class="arrow">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
     </span>
-    <img class="folder-front" src="assets/figma/folder-front.svg" width="120" height="104" alt="" />
   </span>
-  <span class="folder-caption">{{ i18n.t(folder.label) }}</span>
+  <span class="folder-text">
+    <span class="folder-caption">{{ i18n.t(folder.label) }}</span>
+    <span class="folder-subtitle">{{ i18n.t(folder.subtitle) }}</span>
+  </span>
 </a>

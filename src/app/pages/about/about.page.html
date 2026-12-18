@@ -1,13 +1,15 @@
-<h1 class="visually-hidden">{{ i18n.t(ui.aboutTitle) }}</h1>
-<div class="narrative">
-  @for (paragraph of intro; track $index) {
-    <p>{{ i18n.t(paragraph) }}</p>
-  }
-</div>
+<header class="page-header about-header">
+  <h1 class="page-title">{{ i18n.t(ui.aboutTitle) }}</h1>
+  <div class="narrative">
+    @for (paragraph of intro; track $index) {
+      <p>{{ i18n.t(paragraph) }}</p>
+    }
+  </div>
+</header>
 
 <div class="panels">
   <div class="credentials">
-    <section class="panel" aria-labelledby="education-title">
+    <section class="panel glass" aria-labelledby="education-title">
       <h2 id="education-title" class="panel-title">{{ i18n.t(ui.educationTitle) }}</h2>
       <ul class="credential-list">
         @for (item of education; track $index) {
@@ -19,7 +21,7 @@
       </ul>
     </section>
 
-    <section class="panel" aria-labelledby="certifications-title">
+    <section class="panel glass" aria-labelledby="certifications-title">
       <h2 id="certifications-title" class="panel-title">{{ i18n.t(ui.certificationsTitle) }}</h2>
       <ul class="credential-list">
         @for (item of certifications; track $index) {
@@ -32,16 +34,16 @@
     </section>
   </div>
 
-  <section class="panel panel--stack" aria-labelledby="technologies-title">
+  <section class="panel panel--stack glass" aria-labelledby="technologies-title">
     <h2 id="technologies-title" class="panel-title">{{ i18n.t(ui.technologiesTitle) }}</h2>
     <ul class="tech-list">
       @for (tech of technologies; track tech) {
-        <li class="tech">{{ tech }}</li>
+        <li class="tech glass-pill">{{ tech }}</li>
       }
     </ul>
   </section>
 
-  <section class="panel panel--contact" aria-labelledby="contact-title">
+  <section class="panel panel--contact glass" aria-labelledby="contact-title">
     <p class="eyebrow">{{ i18n.t(ui.contactEyebrow) }}</p>
     <div class="contact-layout">
       <div class="contact-intro">

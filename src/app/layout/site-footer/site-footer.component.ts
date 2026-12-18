@@ -1,6 +1,6 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
-import { FOOTER_LINKS, PROFILE } from '../../core/data/portfolio';
+import { HOME_LINKS, PROFILE, UI } from '../../core/data/portfolio';
 
 @Component({
   selector: 'app-site-footer',
@@ -9,10 +9,9 @@ import { FOOTER_LINKS, PROFILE } from '../../core/data/portfolio';
   styleUrl: './site-footer.component.scss',
 })
 export class SiteFooterComponent {
-  @Input() isHome = true;
-
   readonly i18n = inject(LanguageService);
   readonly profile = PROFILE;
-  readonly links = FOOTER_LINKS;
+  readonly links = HOME_LINKS;
+  readonly ui = UI;
   readonly year = 2026;
 }

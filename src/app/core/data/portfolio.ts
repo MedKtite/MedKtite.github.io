@@ -132,17 +132,12 @@ export interface Credential {
   detail: Localized;
 }
 
-export interface FolderThumb {
-  image?: string;
-  badge?: string;
-  badgeTone?: 'brand' | 'neutral';
-}
-
 export interface FolderLink {
   path: string;
   label: Localized;
-  shape: 'landscape' | 'round' | 'portrait';
-  thumbs: FolderThumb[];
+  subtitle: Localized;
+  // Which illustrated preview the card shows (Figma "Preview / …").
+  preview: 'work' | 'experience' | 'case-studies' | 'about';
 }
 
 const IMG = {
@@ -229,7 +224,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: 'Ancora',
-    status: 'development',
+    status: 'live',
     tagline: { en: 'Turnkey US LLC & Entity Registration', fr: 'Création clé en main de LLC américaines' },
     description: {
       en: 'End-to-end automated US company formation in Wyoming and New Mexico. Facilitates rapid LLC registration, direct IRS EIN procurement, registered agent provisioning, and corporate banking setup.',
@@ -243,7 +238,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: 'Readsake',
-    status: 'development',
+    status: 'live',
     tagline: { en: 'Read and listen. Keep what stays.', fr: 'Lire et écouter. Garder l’essentiel.' },
     description: {
       en: 'Reading app for iPhone, iPad and Android that keeps EPUBs, PDFs, audiobooks and print books on one shelf. Highlights, margin notes, tags and saved audiobook moments, plus reading insights and export to Markdown, PDF and CSV.',
@@ -941,20 +936,10 @@ export interface RecentWork {
 
 export const RECENT_WORK: RecentWork[] = [
   {
-    name: 'Analytix Mobile',
-    tagline: {
-      en: 'Financial risk intelligence for iOS and Android',
-      fr: 'Intelligence du risque financier sur iOS et Android',
-    },
-    status: 'live',
-    href: ANALYTIX_APP_STORE,
-    androidHref: ANALYTIX_GOOGLE_PLAY,
-  },
-  {
     name: 'MaConformite',
     tagline: {
-      en: 'Anti-money laundering compliance for Moroccan companies',
-      fr: 'Conformité anti-blanchiment pour les entreprises marocaines',
+      en: 'LBC compliance for Moroccan accounting firms',
+      fr: 'Conformité LBC pour les cabinets comptables marocains',
     },
     status: 'live',
     href: MACONFORMITE_URL,
@@ -962,49 +947,76 @@ export const RECENT_WORK: RecentWork[] = [
   {
     name: 'Ancora',
     tagline: {
-      en: 'We’re preparing the launch of Ancora: forming your US LLC from Morocco, fully online.',
-      fr: 'Nous préparons le lancement d’Ancora : créer votre LLC américaine depuis le Maroc, entièrement en ligne.',
+      en: 'Turnkey US LLC & entity registration',
+      fr: 'Création clé en main de LLC et d’entités américaines',
     },
-    status: 'development',
+    status: 'live',
     href: ANCORA_URL,
+  },
+  {
+    name: 'Readsake',
+    tagline: { en: 'Read and listen. Keep what stays.', fr: 'Lisez et écoutez. Gardez ce qui reste.' },
+    status: 'live',
+    href: READSAKE_URL,
+  },
+  {
+    name: 'Analytix Mobile',
+    tagline: { en: 'Real-time app telemetry & cohorts', fr: 'Télémétrie et cohortes d’applications en temps réel' },
+    status: 'live',
+    href: ANALYTIX_APP_STORE,
+    androidHref: ANALYTIX_GOOGLE_PLAY,
   },
 ];
 
-// Each folder previews what is inside it, the way the reference site does.
+// The four entry cards on Home (Figma "Folders"); each previews what is inside.
 export const FOLDERS: FolderLink[] = [
   {
     path: '/work',
     label: { en: 'Selected Work', fr: 'Projets choisis' },
-    shape: 'landscape',
-    thumbs: [{ image: IMG.telecomaroc }, { image: IMG.maconformite }, { image: IMG.analytix }],
+    subtitle: { en: '6 projects · web & mobile', fr: '6 projets · web et mobile' },
+    preview: 'work',
   },
   {
     path: '/experience',
     label: { en: 'Experience', fr: 'Parcours' },
-    shape: 'round',
-    thumbs: [
-      { badge: 'T', badgeTone: 'neutral' },
-      { badge: 'I', badgeTone: 'brand' },
-      { badge: 'L', badgeTone: 'neutral' },
-    ],
+    subtitle: { en: '3 roles · education & skills', fr: '3 postes · formation et compétences' },
+    preview: 'experience',
   },
   {
     path: '/case-studies',
     label: { en: 'Case Studies', fr: 'Études de cas' },
-    shape: 'landscape',
-    thumbs: [{ image: IMG.analytix }, { image: IMG.maconformite }, { image: 'assets/case-studies/ancora/landing.png' }],
+    subtitle: { en: '3 in-depth write-ups', fr: '3 analyses détaillées' },
+    preview: 'case-studies',
   },
   {
     path: '/about',
     label: { en: 'About Me', fr: 'À propos' },
-    shape: 'portrait',
-    thumbs: [{ image: IMG.marginalia }, { image: IMG.kooralife }, { image: IMG.analytix }],
+    subtitle: { en: 'Background & credentials', fr: 'Parcours et certifications' },
+    preview: 'about',
   },
 ];
 
 export const UI = {
   back: { en: 'Back', fr: 'Retour' },
   siteNav: { en: 'Sections', fr: 'Sections' },
+  heroLede: {
+    en: 'From UI/UX design to production. I build useful, intuitive web and mobile applications, prototyping in Figma, shipping Flutter apps to the App Store and Google Play, and building platforms with Angular and Spring Boot.',
+    fr: 'Du design UI/UX à la production. Je crée des applications web et mobiles utiles et intuitives : je prototype sur Figma, publie des applications Flutter sur l’App Store et Google Play, et développe des plateformes avec Angular et Spring Boot.',
+  },
+  getInTouch: { en: 'Get in touch', fr: 'Me contacter' },
+  openProject: { en: 'Open project', fr: 'Ouvrir le projet' },
+  footerContact: { en: 'Contact', fr: 'Contact' },
+  workSubtitle: { en: 'Web platforms and mobile apps, from interface design to production.', fr: 'Plateformes web et applications mobiles, du design à la production.' },
+  experienceSubtitle: { en: 'Where I have worked and what I shipped there.', fr: 'Où j’ai travaillé et ce que j’y ai livré.' },
+  caseStudiesSubtitle: { en: 'Three products, from the first questions to what shipped, and the trade-offs along the way.', fr: 'Trois produits, des premières questions à la livraison, avec les compromis en chemin.' },
+  readCaseStudy: { en: 'Read case study', fr: 'Lire l’étude de cas' },
+  heroRole: { en: 'Full-stack developer.', fr: 'Développeur full-stack.' },
+  navHome: { en: 'Home', fr: 'Accueil' },
+  navWork: { en: 'Work', fr: 'Projets' },
+  navExperience: { en: 'Experience', fr: 'Parcours' },
+  navCaseStudies: { en: 'Case studies', fr: 'Études de cas' },
+  navAbout: { en: 'About', fr: 'À propos' },
+  navContact: { en: 'Contact', fr: 'Contact' },
   language: { en: 'Language', fr: 'Langue' },
   toDark: { en: 'Switch to dark theme', fr: 'Passer au thème sombre' },
   toLight: { en: 'Switch to light theme', fr: 'Passer au thème clair' },

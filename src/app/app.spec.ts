@@ -25,18 +25,18 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Mohammed');
     expect(compiled.querySelectorAll('.folder-button').length).toBe(4);
     const rows = compiled.querySelectorAll<HTMLAnchorElement>('.recent-row');
-    expect(rows.length).toBe(3);
-    expect(rows[0].getAttribute('href')).toContain('apps.apple.com');
-    expect(rows[1].getAttribute('href')).toBe('https://beta.maconformite.ma/');
+    expect(rows.length).toBe(4);
+    expect(rows[0].getAttribute('href')).toBe('https://beta.maconformite.ma/');
+    expect(rows[3].getAttribute('href')).toContain('apps.apple.com');
   });
 
-  it('should show a back link on inner pages', async () => {
+  it('should show the section navigation on inner pages', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/experience');
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.back-link')).not.toBeNull();
+    expect(compiled.querySelectorAll('.site-nav .nav-link').length).toBe(5);
     expect(compiled.querySelectorAll('.timeline-entry').length).toBe(3);
     expect(compiled.querySelectorAll('.project-title').length).toBe(5);
   });
@@ -48,7 +48,7 @@ describe('App', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.project').length).toBe(6);
-    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(4);
+    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(6);
   });
 
   it('should filter the work page by platform', async () => {

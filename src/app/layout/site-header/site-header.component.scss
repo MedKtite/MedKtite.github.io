@@ -1,28 +1,89 @@
 // Figma Header (98:9): 1328 wide, 64 tall, identity left, display settings right.
+// Liquid-glass navigation (Figma "Nav"): one floating pill, 900 wide, 60 tall.
 .site-header {
+  position: sticky;
+  z-index: 20;
+  top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: min(1328px, calc(100% - 2 * var(--gutter)));
-  height: 64px;
+  width: min(800px, calc(100% - 2 * var(--gutter)));
+  height: 52px;
   margin-inline: auto;
+  padding: 6px 6px 6px 8px;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  box-shadow:
+    0 0 0 1px var(--glass-stroke),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.site-nav {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-link {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.is-active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 4px 10px -2px rgba(26, 38, 102, 0.1);
+  }
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--page-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.18s var(--ease-out);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .identity {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   min-width: 0;
 }
 
 // White ring + soft lift, after the reference site's portrait badge.
 .portrait-badge {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
   overflow: hidden;
-  border: 3px solid #fff;
+  border: 2px solid #fff;
   border-radius: 50%;
   background: #fff;
   box-shadow: var(--portrait-shadow);
@@ -32,27 +93,6 @@
     height: 100%;
     object-fit: cover;
   }
-}
-
-.identity-meta {
-  color: var(--text-dim);
-  font-size: 12px;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.clock {
-  margin-left: 10px;
-  color: var(--muted);
-  font: 400 11px/1.5 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.back-link {
-  color: var(--text-dim);
-  font-size: 14px;
-  line-height: 22px;
-  white-space: nowrap;
 }
 
 .display-settings {
@@ -123,16 +163,38 @@
   }
 }
 
+@media (max-width: 900px) {
+  .contact-button {
+    display: none;
+  }
+
+  .nav-link {
+    padding-inline: 11px;
+  }
+}
+
 @media (max-width: 700px) {
   .site-header {
-    height: 56px;
+    top: 8px;
+    height: 52px;
+    padding-inline: 6px;
   }
 
-  .identity-meta {
-    font-size: 10px;
+  .identity {
+    min-width: 0;
   }
 
-  .clock {
+  .site-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-link {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+
+  .sound-toggle {
     display: none;
   }
 
@@ -145,7 +207,7 @@
   }
 
   .display-settings {
-    gap: 8px;
+    gap: 6px;
   }
 }
 

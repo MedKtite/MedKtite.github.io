@@ -1,4 +1,7 @@
-<h1 class="visually-hidden">{{ i18n.t(ui.workTitle) }}</h1>
+<header class="page-header">
+  <h1 class="page-title">{{ i18n.t(ui.workTitle) }}</h1>
+  <p class="page-subtitle">{{ i18n.t(ui.workSubtitle) }}</p>
+</header>
 <div class="view-switch" role="group" [attr.aria-label]="i18n.t(ui.workFilter)">
   @for (option of views; track option.id) {
     <button type="button" [class.active]="view() === option.id" [attr.aria-pressed]="view() === option.id" (click)="view.set(option.id)">
@@ -8,7 +11,7 @@
 </div>
 <ul class="projects">
   @for (project of projects(); track project.name) {
-    <li class="project">
+    <li class="project glass">
       @if (project.image; as image) {
         <div class="project-shot" [attr.data-fit]="image.fit ?? (project.kind === 'web' ? 'cover' : 'contain')" [style.--shot]="'url(\'' + image.src + '\')'">
           <img [src]="image.src" [alt]="i18n.t(image.alt)" loading="lazy" decoding="async" />
@@ -16,30 +19,28 @@
       }
       <div class="project-heading">
         <h2 class="project-name">{{ project.name }}</h2>
-        <span class="status" [attr.data-status]="project.status">{{ i18n.t(status[project.status]) }}</span>
+        <span class="status glass-pill" [attr.data-status]="project.status">{{ i18n.t(status[project.status]) }}</span>
       </div>
       <p class="project-tagline">{{ i18n.t(project.tagline) }}</p>
       <p class="summary">{{ i18n.t(project.description) }}</p>
 
       <div class="project-meta">
-        <ul class="project-stack" [attr.aria-label]="i18n.t(ui.techStack)">
-          @for (item of project.stack; track item) {
-            <li>{{ item }}</li>
-          }
-        </ul>
-        <div class="project-footer">
-          <span class="platform" [attr.aria-label]="i18n.t(ui.platform) + ': ' + project.platform">{{
-            project.platform
-          }}</span>
-          <div class="project-links">
-            @for (link of project.links; track link.href) {
-              <a class="underline-link" [href]="link.href" target="_blank" rel="noopener"
-                >{{ i18n.t(link.label) }}<span class="visually-hidden"> {{ i18n.t(ui.opensNewTab) }}</span></a
-              >
-            } @empty {
-              <a class="underline-link" [href]="askHref(project)">{{ i18n.t(ui.askAbout) }}</a>
+        <div class="project-info">
+          <ul class="project-stack" [attr.aria-label]="i18n.t(ui.techStack)">
+            @for (item of project.stack; track item) {
+              <li>{{ item }}</li>
             }
-          </div>
+          </ul>
+          <span class="platform" [attr.aria-label]="i18n.t(ui.platform) + ': ' + project.platform">{{ project.platform }}</span>
+        </div>
+        <div class="project-links">
+          @for (link of project.links; track link.href) {
+            <a class="project-link" [href]="link.href" target="_blank" rel="noopener"
+              >{{ i18n.t(link.label) }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg><span class="visually-hidden"> {{ i18n.t(ui.opensNewTab) }}</span></a
+            >
+          } @empty {
+            <a class="project-link" [href]="askHref(project)">{{ i18n.t(ui.askAbout) }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+          }
         </div>
       </div>
     </li>
