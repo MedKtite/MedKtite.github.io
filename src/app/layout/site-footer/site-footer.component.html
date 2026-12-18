@@ -1,21 +1,14 @@
-@if (isHome) {
-  <footer class="site-footer site-footer--home">
-    <p>© {{ year }} {{ profile.name }}</p>
-    <p>{{ i18n.t(profile.credit) }}</p>
-  </footer>
-} @else {
-  <footer class="site-footer site-footer--page">
-    <p class="copyright">© {{ year }} {{ profile.name }}</p>
-    <nav class="footer-links" aria-label="Contact">
-      @for (link of links; track link.icon) {
-        <a
-          class="underline-link"
-          [href]="i18n.t(link.href)"
-          [attr.target]="link.external ? '_blank' : null"
-          [attr.rel]="link.external ? 'noopener' : null"
-          >{{ i18n.t(link.label) }}</a
-        >
-      }
-    </nav>
-  </footer>
-}
+<footer class="site-footer">
+  <p class="copyright">© {{ year }} {{ profile.name }} · {{ i18n.t(profile.location) }}</p>
+  <nav class="footer-links" [attr.aria-label]="i18n.t(ui.footerContact)">
+    @for (link of links; track link.icon) {
+      <a
+        [href]="i18n.t(link.href)"
+        [attr.target]="link.external ? '_blank' : null"
+        [attr.rel]="link.external ? 'noopener' : null"
+        [attr.download]="link.download ? '' : null"
+        >{{ i18n.t(link.label) }}</a
+      >
+    }
+  </nav>
+</footer>

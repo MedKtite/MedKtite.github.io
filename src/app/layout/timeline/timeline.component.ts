@@ -1,10 +1,13 @@
-import { Component, DestroyRef, ElementRef, Input, afterNextRender, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Input, NgZone, afterNextRender, inject } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { TimelineEntry } from '../../core/data/portfolio';
 
-// Distance from an entry's top to the centre of its badge, where its dot sits.
-const DOT_TOP = 22;
-
+/**
+ * Experience entries: year column, badge, glass card (Figma "Experience").
+ * Scroll reveal + progress rail follow the Figma "Motion spec": entries rise in
+ * at 20% of the viewport and sink back out the same way when scrolled up, the rail fills to the current badge. Everything
+ * is visible without JS (SSR) and under prefers-reduced-motion it only fades.
+ */
 @Component({
   selector: 'app-timeline',
   standalone: false,
@@ -16,72 +19,69 @@ export class TimelineComponent {
   @Input() headingLevel: 2 | 3 = 2;
 
   readonly i18n = inject(LanguageService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly zone = inject(NgZone);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
-    const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
-    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => this.zone.runOutsideAngular(() => this.start()));
+  }
 
-    // Scroll-driven progress along the rail, after the reference site's experience track:
-    // a solid line and glowing cursor follow a line at 58% of the viewport, and each
-    // entry's dot fills once passed and glows while the cursor is near.
-    afterNextRender(() => {
-      const track = host.querySelector<HTMLElement>('.track');
-      const progress = host.querySelector<HTMLElement>('.track-progress');
-      const cursor = host.querySelector<HTMLElement>('.track-cursor');
-      const items = Array.from(host.querySelectorAll<HTMLElement>('.timeline-entry'));
-      if (!track || !progress || !cursor || items.length === 0) {
-        return;
-      }
+  private start(): void {
+    const root = this.host.nativeElement;
+    const list = root.querySelector<HTMLElement>('.timeline-list');
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll<HTMLElement>('.timeline-entry'));
+    if (!items.length) return;
 
-      let stops: number[] = [];
-      let length = 0;
-      let frame = 0;
+    root.classList.add('is-motion');
+    let frame = 0;
 
-      const measure = () => {
-        const first = items[0].offsetTop;
-        stops = items.map((item) => item.offsetTop - first);
-        length = Math.max(stops[stops.length - 1], 1);
-        track.style.top = `${first + DOT_TOP}px`;
-        track.style.height = `${length}px`;
-      };
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const listTop = list.getBoundingClientRect().top;
+      let current = 0;
 
-      const paint = () => {
-        frame = 0;
-        const rect = track.getBoundingClientRect();
-        const ratio = Math.min(Math.max((window.innerHeight * 0.58 - rect.top) / length, 0), 1);
-        const reached = ratio * length;
-        progress.style.transform = `scaleY(${ratio})`;
-        cursor.style.transform = `translate3d(0, ${reached}px, 0)`;
-        items.forEach((item, i) => {
-          item.classList.toggle('is-passed', reached >= stops[i] - 1);
-          item.classList.toggle('is-near', Math.abs(reached - stops[i]) < 24);
-        });
-      };
-
-      const schedule = () => {
-        if (!frame) {
-          frame = requestAnimationFrame(paint);
-        }
-      };
-
-      const remeasure = () => {
-        measure();
-        schedule();
-      };
-      // Images and font swaps change entry heights after first paint.
-      const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(remeasure) : null;
-      resize?.observe(host);
-      window.addEventListener('scroll', schedule, { passive: true });
-      window.addEventListener('resize', remeasure);
-      measure();
-      paint();
-
-      destroyRef.onDestroy(() => {
-        cancelAnimationFrame(frame);
-        resize?.disconnect();
-        window.removeEventListener('scroll', schedule);
-        window.removeEventListener('resize', remeasure);
+      items.forEach((item, index) => {
+        const rect = item.getBoundingClientRect();
+        const top = rect.top;
+        // Visible between the 80% line and just under the nav; beyond either edge it leaves the same way it came.
+        const above = rect.bottom < vh * 0.15;
+        item.classList.toggle('is-above', above);
+        item.classList.toggle('is-revealed', top < vh * 0.8 && !above);
+        if (top < vh * 0.55) current = index;
       });
+
+      items.forEach((item, index) => {
+        item.classList.toggle('is-current', index === current);
+        item.classList.toggle('is-past', index < current);
+      });
+
+      const center = (item: HTMLElement) => {
+        const badge = item.querySelector<HTMLElement>('.badge');
+        const rect = (badge ?? item).getBoundingClientRect();
+        return rect.top - listTop + rect.height / 2;
+      };
+      const start = center(items[0]);
+      const end = center(items[items.length - 1]);
+      list.style.setProperty('--rail-top', `${start}px`);
+      list.style.setProperty('--rail-length', `${Math.max(end - start, 0)}px`);
+      list.style.setProperty('--rail-progress', `${Math.max(Math.min(center(items[current]), end) - start, 0)}px`);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+
+    this.destroyRef.onDestroy(() => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) cancelAnimationFrame(frame);
     });
   }
 }

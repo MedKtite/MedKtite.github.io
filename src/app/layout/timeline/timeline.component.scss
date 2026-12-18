@@ -1,238 +1,290 @@
-// Figma Year rail timeline (101:9): 90 date column, rail, body.
-// The rail itself moves with scroll, as on the reference site's experience list.
 :host {
   display: block;
-}
-
-.timeline {
-  --date-width: 90px;
-  --timeline-gap: 22px;
-  position: relative;
+  width: min(1000px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-bottom: 72px;
 }
 
 .timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
   padding: 0;
   list-style: none;
 }
 
 .timeline-entry {
-  position: relative;
   display: grid;
-  grid-template-columns: var(--date-width) minmax(0, 1fr);
-  column-gap: calc(var(--timeline-gap) * 2 + 1px);
-  padding-bottom: 56px;
-
-  &:last-child {
-    padding-bottom: 16px;
-  }
-}
-
-// Dashed guide, solid fill for the part already scrolled past, and a glowing cursor.
-.track {
-  position: absolute;
-  left: calc(var(--date-width) + var(--timeline-gap) - 0.5px);
-  top: 22px;
-  width: 2px;
-  height: 0;
-  background-image: linear-gradient(color-mix(in srgb, var(--ink) 18%, transparent) 40%, transparent 40%);
-  background-size: 2px 8px;
-}
-
-.track-progress {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: var(--ink);
-  transform: scaleY(0);
-  transform-origin: center top;
-}
-
-.track-cursor {
-  position: absolute;
-  z-index: 2;
-  top: -3px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 10px 5px color-mix(in srgb, var(--ink) 18%, transparent);
-}
-
-.dot {
-  position: absolute;
-  z-index: 1;
-  top: 19px;
-  left: calc(var(--date-width) + var(--timeline-gap) - 2.5px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 26%, var(--page-bg));
-  transition:
-    background-color 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-.timeline-entry.is-passed .dot {
-  background: var(--ink);
-}
-
-.timeline-entry.is-near .dot {
-  box-shadow: 0 0 8px 3px color-mix(in srgb, var(--ink) 10%, transparent);
+  grid-template-columns: 170px 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
 }
 
 .when {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 5px;
-  color: var(--ink-soft);
-  line-height: 1.75;
-  text-align: right;
+  padding-top: 4px;
 }
 
 .year {
-  font-size: 16px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 .dates {
-  font-size: 10px;
-  line-height: 1.6;
-  opacity: 0.75;
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--chip-stroke);
+  border-radius: 50%;
+  background: var(--chip-fill);
+  box-shadow: var(--chip-hi);
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+
+  &[data-tone='brand'] {
+    border-color: transparent;
+    background: var(--accent);
+    color: #fff;
+  }
 }
 
 .what {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  max-width: 765px;
-}
-
-// White ring and soft drop, like the reference site's company logos.
-.badge {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 3px solid var(--badge-ring);
-  border-radius: 50%;
-  background: var(--badge-bg);
-  color: var(--badge-ink);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  box-shadow: 0 2px 5px #28282833;
-
-  &[data-tone='brand'] {
-    background: var(--badge-brand);
-    color: #fff;
-  }
+  gap: 16px;
+  padding: 26px 28px 28px;
+  border-radius: 28px;
 }
 
 .role {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 10px;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .role-title {
-  color: var(--ink);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.5;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
 }
 
 .role-org {
-  color: var(--ink-soft);
+  color: var(--text-dim);
   font-size: 14px;
-  line-height: 25px;
+  font-weight: 500;
 }
 
-// A named project inside a role: small heading, then its bullets or paragraph.
 .project {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-width: 740px;
 }
 
 .project-title {
-  color: var(--ink);
-  font-size: 15px;
+  color: var(--text);
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 
 .project-body {
-  color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.85;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 21px;
 }
 
 .achievements {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 740px;
+  gap: 5px;
   padding: 0;
   list-style: none;
-  color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.85;
 
-  li::before {
-    content: '·';
-    margin-right: 0.6em;
+  li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 21px;
+
+    &::before {
+      position: absolute;
+      left: 0;
+      content: '•';
+    }
   }
 }
 
-// Figma mobile timeline (101:134): 52 date column aligned with the role, stacked heading.
-@media (max-width: 700px) {
-  .timeline {
-    --date-width: 52px;
-    --timeline-gap: 12px;
+@media (max-width: 800px) {
+  :host {
+    width: calc(100% - 40px);
+  }
+
+  .timeline-entry {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px 14px;
   }
 
   .when {
-    padding-top: 62px;
-    gap: 4px;
+    grid-column: 2;
+    padding-top: 0;
+  }
+
+  .badge {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .what {
+    grid-column: 1 / -1;
+    padding: 22px 20px;
   }
 
   .year {
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 34px;
+  }
+}
+
+// --- Scroll reveal + progress rail (Figma "Motion spec") ---
+.rail {
+  position: absolute;
+  top: var(--rail-top, 22px);
+  left: 215px; // badge centre: 170 column + 24 gap + 22 radius = 216, minus half the 2px rail
+  width: 2px;
+  height: var(--rail-length, 0);
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+  pointer-events: none;
+}
+
+.rail-fill {
+  display: block;
+  width: 100%;
+  height: var(--rail-progress, 0);
+  border-radius: 1px;
+  background: var(--accent);
+  transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.what {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.badge {
+  transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.is-past .badge {
+  border-color: var(--accent);
+  background: var(--chip-fill);
+  color: var(--accent);
+}
+
+.is-current .badge,
+.is-current .badge[data-tone] {
+  border-color: transparent;
+  background: var(--accent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 22%, transparent);
+  color: #fff;
+}
+
+:host(.is-motion) {
+  // Leaving (scrolling back up): the reverse of the reveal, quicker and without stagger.
+  .timeline-entry:not(.is-revealed) {
+    .when,
+    .what,
+    .badge {
+      transition: opacity 280ms ease-in, transform 280ms ease-in, filter 280ms ease-in;
+    }
+
+    .when,
+    .what {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .what {
+      filter: blur(8px);
+    }
+
+    // Scrolled past the top: leave upward, so scrolling back down re-enters from above.
+    &.is-above {
+      .when,
+      .what {
+        transform: translateY(-24px);
+      }
+    }
+
+    .badge {
+      opacity: 0;
+      transform: scale(0.6);
+    }
   }
 
-  .dates {
-    font-size: 9px;
-  }
+  .timeline-entry.is-revealed {
+    .when,
+    .what {
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  .role {
-    flex-direction: column;
-  }
+    .badge {
+      transition: opacity 320ms ease 80ms, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms,
+        background-color 320ms ease, color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
 
-  .role-title {
-    font-size: 16px;
+    .what {
+      transition-delay: 160ms;
+    }
   }
+}
 
-  .achievements,
-  .project-body {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .project-title {
-    font-size: 14px;
+@media (max-width: 800px) {
+  .rail {
+    left: 21px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot {
+  :host(.is-motion) .timeline-entry:not(.is-revealed) {
+    .when,
+    .what,
+    .badge {
+      transform: none;
+      filter: none;
+    }
+  }
+
+  :host(.is-motion) .timeline-entry.is-revealed {
+    .when,
+    .what,
+    .badge {
+      transition: opacity 150ms linear;
+      transition-delay: 0s;
+    }
+  }
+
+  .rail-fill,
+  .what:hover {
     transition: none;
+    transform: none;
   }
 }

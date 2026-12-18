@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { vi } from 'vitest';
 import { AppModule } from './app-module';
 import { App } from './app';
 
@@ -24,18 +25,18 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Mohammed');
     expect(compiled.querySelectorAll('.folder-button').length).toBe(4);
     const rows = compiled.querySelectorAll<HTMLAnchorElement>('.recent-row');
-    expect(rows.length).toBe(3);
-    expect(rows[0].getAttribute('href')).toContain('apps.apple.com');
-    expect(rows[1].getAttribute('href')).toBe('https://beta.maconformite.ma/');
+    expect(rows.length).toBe(4);
+    expect(rows[0].getAttribute('href')).toBe('https://beta.maconformite.ma/');
+    expect(rows[3].getAttribute('href')).toContain('apps.apple.com');
   });
 
-  it('should show a back link on inner pages', async () => {
+  it('should show the section navigation on inner pages', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/experience');
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.back-link')).not.toBeNull();
+    expect(compiled.querySelectorAll('.site-nav .nav-link').length).toBe(5);
     expect(compiled.querySelectorAll('.timeline-entry').length).toBe(3);
     expect(compiled.querySelectorAll('.project-title').length).toBe(5);
   });
@@ -46,8 +47,25 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('.project').length).toBe(9);
-    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(5);
+    expect(compiled.querySelectorAll('.project').length).toBe(6);
+    expect(compiled.querySelectorAll('.status[data-status="live"]').length).toBe(6);
+  });
+
+  it('should filter the work page by platform', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/work');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const buttons = compiled.querySelectorAll<HTMLButtonElement>('.view-switch button');
+    expect(buttons.length).toBe(3);
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project').length).toBe(4);
+    expect(compiled.querySelectorAll('.project-shot').length).toBe(4);
+    buttons[2].click();
+    fixture.detectChanges();
+    expect(compiled.querySelectorAll('.project').length).toBe(2);
   });
 
     it('should open the MaConformite case study with a back link to case studies', async () => {
@@ -89,5 +107,48 @@ describe('App', () => {
     expect(panels[1].querySelectorAll('.credential').length).toBe(6);
     expect(compiled.querySelectorAll('.tech').length).toBe(14);
     expect(compiled.querySelectorAll('.contact-form [required]').length).toBe(3);
+  });
+
+  it('should submit the contact form and keep the message available after a failed attempt', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/about');
+    fixture.detectChanges();
+
+    const form = fixture.nativeElement.querySelector('.contact-form') as HTMLFormElement;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(null, { status: 502 }))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+
+    try {
+      name.value = 'Example Visitor';
+      email.value = 'visitor@example.com';
+      message.value = 'Hello from the portfolio.';
+      form.requestSubmit();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(form.querySelector('[role="status"]')?.textContent).toContain('Could not send');
+      expect(message.value).toBe('Hello from the portfolio.');
+
+      form.requestSubmit();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(fetchMock).toHaveBeenLastCalledWith('https://formspree.io/f/xppwnbor', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Example Visitor',
+          email: 'visitor@example.com',
+          subject: 'Hello from your portfolio',
+          message: 'Hello from the portfolio.',
+        }),
+      });
+      expect(form.querySelector('[role="status"]')?.textContent).toContain('Message sent.');
+      expect(message.value).toBe('');
+    } finally {
+      fetchMock.mockRestore();
+    }
   });
 });

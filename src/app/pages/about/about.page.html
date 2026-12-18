@@ -1,13 +1,15 @@
-<h1 class="visually-hidden">{{ i18n.t(ui.aboutTitle) }}</h1>
-<div class="narrative">
-  @for (paragraph of intro; track $index) {
-    <p>{{ i18n.t(paragraph) }}</p>
-  }
-</div>
+<header class="page-header about-header">
+  <h1 class="page-title">{{ i18n.t(ui.aboutTitle) }}</h1>
+  <div class="narrative">
+    @for (paragraph of intro; track $index) {
+      <p>{{ i18n.t(paragraph) }}</p>
+    }
+  </div>
+</header>
 
 <div class="panels">
   <div class="credentials">
-    <section class="panel" aria-labelledby="education-title">
+    <section class="panel glass" aria-labelledby="education-title">
       <h2 id="education-title" class="panel-title">{{ i18n.t(ui.educationTitle) }}</h2>
       <ul class="credential-list">
         @for (item of education; track $index) {
@@ -19,7 +21,7 @@
       </ul>
     </section>
 
-    <section class="panel" aria-labelledby="certifications-title">
+    <section class="panel glass" aria-labelledby="certifications-title">
       <h2 id="certifications-title" class="panel-title">{{ i18n.t(ui.certificationsTitle) }}</h2>
       <ul class="credential-list">
         @for (item of certifications; track $index) {
@@ -32,16 +34,16 @@
     </section>
   </div>
 
-  <section class="panel panel--stack" aria-labelledby="technologies-title">
+  <section class="panel panel--stack glass" aria-labelledby="technologies-title">
     <h2 id="technologies-title" class="panel-title">{{ i18n.t(ui.technologiesTitle) }}</h2>
     <ul class="tech-list">
       @for (tech of technologies; track tech) {
-        <li class="tech">{{ tech }}</li>
+        <li class="tech glass-pill">{{ tech }}</li>
       }
     </ul>
   </section>
 
-  <section class="panel panel--contact" aria-labelledby="contact-title">
+  <section class="panel panel--contact glass" aria-labelledby="contact-title">
     <p class="eyebrow">{{ i18n.t(ui.contactEyebrow) }}</p>
     <div class="contact-layout">
       <div class="contact-intro">
@@ -51,11 +53,11 @@
         <p class="contact-location">{{ i18n.t(profile.location) }}</p>
       </div>
 
-      <form class="contact-form" (submit)="sendMessage($event)">
+      <form class="contact-form" [action]="contactEndpoint" method="post" (submit)="sendMessage($event)">
         <div class="field-row">
           <label class="field">
             <span class="field-label">{{ i18n.t(ui.contactName) }}</span>
-            <input name="name" type="text" autocomplete="name" required [placeholder]="i18n.t(ui.contactNamePlaceholder)" />
+            <input name="name" type="text" autocomplete="name" maxlength="100" [readOnly]="contactStatus() === 'sending'" required [placeholder]="i18n.t(ui.contactNamePlaceholder)" />
           </label>
           <label class="field">
             <span class="field-label">{{ i18n.t(ui.contactEmail) }}</span>
@@ -63,6 +65,8 @@
               name="email"
               type="email"
               autocomplete="email"
+              maxlength="254"
+              [readOnly]="contactStatus() === 'sending'"
               required
               [placeholder]="i18n.t(ui.contactEmailPlaceholder)"
             />
@@ -70,15 +74,22 @@
         </div>
         <label class="field">
           <span class="field-label">{{ i18n.t(ui.contactSubject) }}</span>
-          <input name="subject" type="text" [placeholder]="i18n.t(ui.contactSubjectPlaceholder)" />
+          <input name="subject" type="text" maxlength="150" [readOnly]="contactStatus() === 'sending'" [placeholder]="i18n.t(ui.contactSubjectPlaceholder)" />
         </label>
         <label class="field">
           <span class="field-label">{{ i18n.t(ui.contactMessage) }}</span>
-          <textarea name="message" rows="4" required [placeholder]="i18n.t(ui.contactMessagePlaceholder)"></textarea>
+          <textarea name="message" rows="4" maxlength="4000" [readOnly]="contactStatus() === 'sending'" required [placeholder]="i18n.t(ui.contactMessagePlaceholder)"></textarea>
         </label>
         <div class="form-actions">
-          <button type="submit" class="send-button">{{ i18n.t(ui.contactSend) }}</button>
-          <p class="send-note">{{ i18n.t(ui.contactSendNote) }}</p>
+          <button type="submit" class="send-button" [disabled]="contactStatus() === 'sending'">
+            {{ i18n.t(contactStatus() === 'sending' ? ui.contactSending : ui.contactSend) }}
+          </button>
+          <p class="send-note" role="status">
+            @switch (contactStatus()) {
+              @case ('sent') { {{ i18n.t(ui.contactSent) }} }
+              @case ('error') { {{ i18n.t(ui.contactError) }} }
+            }
+          </p>
         </div>
       </form>
     </div>

@@ -1,5 +1,6 @@
 <article class="article" [class.article--service]="article.layout === 'service'">
   <header class="article-header" [class.article-header--product]="article.subtitle">
+    <a routerLink="/case-studies" class="back-link">← {{ i18n.t(ui.navCaseStudies) }}</a>
     @if (article.eyebrow) {
       <p class="article-eyebrow">{{ i18n.t(article.eyebrow) }}</p>
     }
@@ -11,7 +12,7 @@
     <p class="article-role">{{ i18n.t(article.role) }}</p>
   </header>
 
-  <ng-container *ngTemplateOutlet="figure; context: { $implicit: article.hero, eager: true }"></ng-container>
+  <ng-container *ngTemplateOutlet="figureTpl; context: { $implicit: article.hero, eager: true }"></ng-container>
 
   @for (section of article.sections; track $index) {
     <section class="article-section">
@@ -19,21 +20,29 @@
       @for (paragraph of section.paragraphs; track $index) {
         <p>{{ i18n.t(paragraph) }}</p>
       }
-      @for (block of section.blocks ?? []; track $index) {
-        @if (block.heading) { <h3>{{ i18n.t(block.heading) }}</h3> }
-        @if (block.paragraph) { <p>{{ i18n.t(block.paragraph) }}</p> }
-        @if (block.figure) {
-          <ng-container *ngTemplateOutlet="figure; context: { $implicit: block.figure, eager: false }"></ng-container>
+      <div class="blocks">
+        @for (group of groups(section.blocks); track $index) {
+          @if (group.figure; as figure) {
+            <ng-container *ngTemplateOutlet="figureTpl; context: { $implicit: figure, eager: false }"></ng-container>
+          } @else if (group.panel; as panel) {
+            <div class="architecture-panel">
+              @for (item of panel; track $index) {
+                <div class="tile glass">
+                  <h3>{{ i18n.t(item.title) }}</h3>
+                  <p>{{ i18n.t(item.body) }}</p>
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="tile glass">
+              @if (group.heading) { <h3>{{ i18n.t(group.heading) }}</h3> }
+              @for (paragraph of group.paragraphs; track $index) {
+                <p>{{ i18n.t(paragraph) }}</p>
+              }
+            </div>
+          }
         }
-        @if (block.panel) {
-          <div class="architecture-panel">
-            @for (item of block.panel; track $index) {
-              <h3>{{ i18n.t(item.title) }}</h3>
-              <p>{{ i18n.t(item.body) }}</p>
-            }
-          </div>
-        }
-      }
+      </div>
       @if (section.link; as link) {
         <a class="article-link" [href]="link.href" target="_blank" rel="noopener"
           >{{ i18n.t(link.label) }}<span aria-hidden="true">&nbsp;↗</span
@@ -62,12 +71,12 @@
       </figure>
     }
     @for (item of section.figures ?? []; track item.src) {
-      <ng-container *ngTemplateOutlet="figure; context: { $implicit: item, eager: false }"></ng-container>
+      <ng-container *ngTemplateOutlet="figureTpl; context: { $implicit: item, eager: false }"></ng-container>
     }
   }
 </article>
 
-<ng-template #figure let-item let-eager="eager">
+<ng-template #figureTpl let-item let-eager="eager">
   <figure class="article-figure" [class.article-figure--plain]="item.plain" [style.max-width.px]="item.maxWidth">
     @if (item.crop; as crop) {
       <div

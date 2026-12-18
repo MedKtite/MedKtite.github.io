@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { ABOUT_INTRO, CERTIFICATIONS, EDUCATION, PROFILE, TECHNOLOGIES, UI } from '../../core/data/portfolio';
 
@@ -17,18 +17,40 @@ export class AboutPage {
   readonly profile = PROFILE;
   readonly ui = UI;
 
-  // The site is static, so the form hands the message to the visitor's email app.
-  sendMessage(event: SubmitEvent): void {
+  readonly contactEndpoint = 'https://formspree.io/f/xppwnbor';
+  readonly contactStatus = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  async sendMessage(event: SubmitEvent): Promise<void> {
     event.preventDefault();
-    const form = event.target as HTMLFormElement;
-    if (!form.reportValidity()) {
+    const form = event.currentTarget as HTMLFormElement;
+    if (this.contactStatus() === 'sending' || !form.reportValidity()) {
       return;
     }
+
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? '').trim();
-    const subject = field('subject') || this.i18n.t(this.ui.contactDefaultSubject);
-    const body = `${field('message')}\n\n${field('name')}\n${field('email')}`;
-    window.location.href =
-      `mailto:${this.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    this.contactStatus.set('sending');
+    try {
+      const response = await fetch(this.contactEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: field('name'),
+          email: field('email'),
+          subject: field('subject') || this.i18n.t(this.ui.contactDefaultSubject),
+          message: field('message'),
+        }),
+      });
+      if (!response.ok) {
+        this.contactStatus.set('error');
+        return;
+      }
+
+      form.reset();
+      this.contactStatus.set('sent');
+    } catch {
+      this.contactStatus.set('error');
+    }
   }
 }

@@ -1,19 +1,21 @@
 <header class="site-header">
   <div class="identity">
-    <span class="portrait-badge">
-      <img [src]="profile.avatar" width="44" height="44" [alt]="profile.name" />
-    </span>
+    <a routerLink="/" class="portrait-badge" [attr.aria-label]="profile.name">
+      <img [src]="profile.avatar" width="34" height="34" [alt]="profile.name" />
+    </a>
 
-    @if (isHome) {
-      <p class="identity-meta">
-        <span aria-hidden="true">/&nbsp;&nbsp;</span>{{ i18n.t(profile.location) }}
-        @if (clock()) {
-          <time class="clock" [attr.aria-label]="i18n.t(ui.localTime)">{{ clock() }}</time>
-        }
-      </p>
-    } @else {
-      <a [routerLink]="backLink" class="back-link underline-link">/&nbsp;&nbsp;{{ i18n.t(ui.back) }}</a>
-    }
+    <nav class="site-nav" [attr.aria-label]="i18n.t(ui.siteNav)">
+      @for (link of navLinks; track link.path) {
+        <a
+          class="nav-link"
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          ariaCurrentWhenActive="page"
+          >{{ i18n.t(link.label) }}</a
+        >
+      }
+    </nav>
   </div>
 
   <div class="display-settings">
@@ -66,5 +68,7 @@
     >
       <img src="assets/figma/theme-toggle.svg" width="32" height="32" alt="" />
     </button>
+
+    <a routerLink="/about" class="contact-button">{{ i18n.t(ui.navContact) }}</a>
   </div>
 </header>

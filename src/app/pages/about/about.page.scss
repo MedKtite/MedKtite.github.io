@@ -1,148 +1,163 @@
-// Figma About Me — Desktop (99:59): narrative, then Education / Certifications,
-// Technologies and Contact panels, all 1040 wide.
+// Figma "About & Contact": centred intro, credential panels, tech chips, contact panel.
 :host {
   display: block;
-  width: min(1040px, calc(100% - 2 * var(--gutter)));
+  width: min(1000px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
+  padding-bottom: 72px;
+}
+
+.about-header {
+  padding-bottom: 48px;
 }
 
 .narrative {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  max-width: 760px;
-  color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.8;
+  align-items: center;
+  gap: 14px;
+  max-width: 700px;
+
+  p:first-child {
+    color: var(--text-dim);
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  p:not(:first-child) {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 23px;
+  }
 }
 
-.panels {
+.panels,
+.credentials {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  margin-top: 40px;
+  gap: 20px;
 }
 
-// Education (430) beside Certifications (586); each keeps its own height.
 .credentials {
   display: grid;
-  grid-template-columns: minmax(0, 430fr) minmax(0, 586fr);
-  align-items: start;
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
 }
 
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  background: var(--card-bg);
-}
-
-.panel--stack {
-  gap: 16px;
-}
-
-.panel--contact {
-  gap: 22px;
+  gap: 18px;
+  padding: 26px 30px 28px;
+  border-radius: 28px;
 }
 
 .panel-title {
-  color: var(--ink);
-  font-size: 23px;
-  font-weight: 700;
-  line-height: 1.25;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .credential-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
   padding: 0;
   list-style: none;
 }
 
+.credential {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .credential-title {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 .credential-detail {
-  margin-top: 4px;
-  color: var(--prose);
-  font-size: 13px;
-  line-height: 1.5;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  line-height: 18px;
 }
 
 .tech-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   padding: 0;
   list-style: none;
 }
 
 .tech {
-  padding: 8px 14px;
-  border-radius: 20px;
-  background: var(--pill-bg);
-  color: var(--ink);
-  font-size: 14px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 12.5px;
   font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
+}
+
+// --- Contact ---
+.panel--contact {
+  gap: 0;
+  padding: 44px 48px;
+  border-radius: 36px;
 }
 
 .eyebrow {
-  color: var(--prose);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-// Contact introduction (332) and form (594), 58 apart.
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 332fr) minmax(0, 594fr);
-  gap: 58px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 52px;
 }
 
 .contact-intro {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
+
+  .panel-title {
+    font-size: 34px;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
 }
 
 .contact-lead {
-  color: var(--prose);
-  font-size: 15px;
-  line-height: 1.5;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 22px;
 }
 
 .contact-email {
-  color: var(--ink);
+  color: var(--text);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 600;
 }
 
 .contact-location {
-  color: var(--prose);
-  font-size: 14px;
-  line-height: 1.5;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .field-row {
@@ -154,121 +169,90 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .field-label {
-  color: var(--ink);
-  font-size: 13px;
+  color: var(--text-dim);
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.5;
 }
 
 input,
 textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 0 15px;
   border: 1px solid var(--field-border);
-  border-radius: 8px;
+  border-radius: 15px;
   background: var(--field-bg);
-  color: var(--ink);
+  box-shadow: inset 0 1px 3px rgba(26, 38, 102, 0.08);
+  color: var(--text);
   font: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  transition: border-color 0.18s ease;
+  font-size: 13px;
 
   &::placeholder {
-    color: var(--placeholder);
-    opacity: 1;
-  }
-
-  &:hover {
-    border-color: var(--ink-soft);
+    color: var(--muted);
   }
 
   &:focus-visible {
-    border-color: var(--ink);
-    outline: 2px solid var(--focus);
-    outline-offset: 1px;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 input {
-  height: 48px;
+  height: 44px;
 }
 
 textarea {
-  min-height: 126px;
+  min-height: 112px;
+  padding-block: 13px;
+  line-height: 20px;
   resize: vertical;
 }
 
 .form-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 14px;
 }
 
 .send-button {
-  padding: 12px 18px;
+  padding: 10px 20px;
   border: 0;
-  border-radius: 8px;
-  background: var(--ink);
+  border-radius: 999px;
+  background: var(--text);
+  box-shadow: 0 10px 12px rgba(13, 15, 31, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.22);
   color: var(--page-bg);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.18s var(--ease-out);
 
-  &:active {
-    transform: scale(0.97);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
   }
 }
 
 .send-note {
-  color: var(--muted);
+  color: var(--text-dim);
   font-size: 12px;
-  line-height: 1.5;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 800px) {
   .credentials,
-  .contact-layout {
+  .contact-layout,
+  .field-row {
     grid-template-columns: 1fr;
   }
 
-  .contact-layout {
-    gap: 28px;
+  .panel--contact {
+    padding: 28px 22px;
   }
 }
 
 @media (max-width: 700px) {
-  .narrative {
-    font-size: 14px;
-  }
-
-  .panel {
-    padding: 22px 20px;
-  }
-
-  .panel-title {
-    font-size: 20px;
-  }
-
-  .field-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .send-button {
-    transition: none;
+  :host {
+    width: calc(100% - 40px);
   }
 }
